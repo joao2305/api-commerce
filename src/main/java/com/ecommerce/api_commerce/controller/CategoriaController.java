@@ -1,7 +1,6 @@
 package com.ecommerce.api_commerce.controller;
 
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -31,8 +30,9 @@ public class CategoriaController {
     }
 
     @GetMapping("/{id}")
-    public Optional<Categoria> listarPorId(@PathVariable Long id){
-        return categoriaService.listarPorId(id);
+    public ResponseEntity<Categoria> listarPorId(@PathVariable Long id){
+        Categoria categoriaListarId = categoriaService.listarPorId(id);
+        return ResponseEntity.ok(categoriaListarId);
     }
 
     @PostMapping

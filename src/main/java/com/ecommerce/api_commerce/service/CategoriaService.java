@@ -1,11 +1,11 @@
 package com.ecommerce.api_commerce.service;
 
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
 import com.ecommerce.api_commerce.entity.Categoria;
+import com.ecommerce.api_commerce.exception.RecursoNaoEncontradoException;
 import com.ecommerce.api_commerce.repository.CategoriaRepository;
 
 @Service
@@ -20,7 +20,7 @@ public class CategoriaService {
         return categoriaRepository.save(categoria);
     }
     public Categoria update(Long id, Categoria categoria){
-        Categoria categoriaExistente = listarPorId(id).get();
+        Categoria categoriaExistente = listarPorId(id);
 
         categoriaExistente.setNome(categoria.getNome());
         categoriaExistente.setDescricao(categoria.getDescricao());
@@ -36,7 +36,8 @@ public class CategoriaService {
         return categoriaRepository.findAll();
     }
 
-    public Optional<Categoria> listarPorId(Long id) {
-        return categoriaRepository.findById(id);
+    public Categoria listarPorId(Long id) {
+        return categoriaRepository.findById(id)
+            .orElseThrow(()-> new RecursoNaoEncontradoException("Categoria não encontrada."));
     }
 }
